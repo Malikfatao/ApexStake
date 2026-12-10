@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ApexStake — Sports Demo</title>
+<style>
+:root{--red:#c43c59;--red-dark:#a92e49;--ink:#20232b;--muted:#7d8490;--line:#e8e9ed;--bg:#f5f6f8;--card:#fff;--green:#16865b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top-inner{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.7px;color:var(--ink);white-space:nowrap}
+.brand-mark{width:29px;height:29px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;clip-path:polygon(50% 0,94% 22%,94% 78%,50% 100%,6% 78%,6% 22%)}
+.brand span:last-child{color:var(--red)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn,.balance,.account-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:9px 12px;color:#555}
+.balance{font-weight:700;color:var(--red)}
+.account-btn{border-radius:50%;width:38px;height:38px;padding:0;font-size:17px}
+.auth-btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700}
+.login{background:#f8e9ed;color:var(--red)}
+.register{background:var(--red);color:#fff}
+.nav{max-width:1200px;margin:auto;display:flex;gap:0;overflow-x:auto;padding:0 10px}
+.nav button{border:0;background:transparent;padding:14px 15px;color:#626976;white-space:nowrap;font-weight:600;border-bottom:3px solid transparent}
+.nav button.active{color:var(--red);border-bottom-color:var(--red)}
+.page{max-width:1200px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+.banner{background:linear-gradient(110deg,#fff 0%,#fff4f6 100%);border:1px solid #f0dce1;border-radius:12px;padding:20px 22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.banner h1{font-size:23px;margin:0 0 6px}.banner p{margin:0;color:var(--muted);font-size:13px}
+.banner-tag{background:var(--red);color:white;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:800;white-space:nowrap}
+.notice{font-size:12px;color:#78515a;background:#fff4f6;border:1px solid #f2d9df;padding:10px 12px;border-radius:8px;margin-bottom:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.section-head h2{font-size:16px;margin:0}.section-head a{color:var(--red);font-size:12px;font-weight:700;text-decoration:none}
+.filters{display:flex;gap:7px;overflow-x:auto;margin-bottom:10px}
+.filter{border:1px solid var(--line);background:#fff;color:#606875;border-radius:18px;padding:8px 13px;font-size:12px;white-space:nowrap}
+.filter.active{background:#f9e9ed;color:var(--red);border-color:#edcbd4;font-weight:700}
+.match{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.match-top{padding:11px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f2;color:#7b818b;font-size:11px}
+.league{font-weight:700;color:#555d68}
+.live{color:#fff;background:var(--red);border-radius:4px;padding:4px 7px;font-size:10px;font-weight:800}
+.match-body{padding:12px 13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.teams{display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:700}
+.team{display:flex;align-items:center;gap:9px}
+.crest{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#edf0f5;color:#697386;font-size:10px}
+.match-time{font-size:10px;color:#9298a2;font-weight:400;margin-top:2px}
+.odds{display:grid;grid-template-columns:repeat(3,58px);gap:5px}
+.odd{border:1px solid #e9e9ed;background:#f8f8fa;border-radius:6px;padding:8px 4px;text-align:center;color:#424854}
+.odd small{display:block;color:#9298a2;font-size:9px;margin-bottom:4px}
+.odd b{font-size:12px}
+.odd.selected{background:#f9e8ed;border:1px solid var(--red);color:var(--red)}
+.slip{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;position:sticky;top:125px;height:max-content}
+.slip-head{padding:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:800}
+.slip-count{background:var(--red);color:#fff;border-radius:20px;padding:3px 8px;font-size:11px}
+.slip-empty{padding:28px 15px;text-align:center;color:#858b95;font-size:13px}
+.slip-empty strong{display:block;color:#454b55;margin-bottom:6px}
+.selections{padding:10px}
+.selection{border-bottom:1px solid #eee;padding:10px 2px;font-size:12px}
+.selection-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.selection small{display:block;color:#858b95;margin-top:5px}
+.remove{border:0;background:none;color:#9a9fa8;font-size:17px;padding:0 4px}
+.slip-controls{padding:12px;border-top:1px solid var(--line)}
+.slip-controls label{display:block;color:#747b86;font-size:11px;margin-bottom:6px}
+.stake{width:100%;border:1px solid var(--line);border-radius:7px;padding:11px;margin-bottom:10px;outline-color:var(--red)}
+.summary{display:flex;justify-content:space-between;font-size:12px;margin:8px 0;color:#68707c}
+.summary strong{color:#252a33}
+.payout{color:var(--red)!important;font-size:16px}
+.place{width:100%;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:800;padding:12px;margin-top:7px}
+.place:disabled{background:#c9cbd0;cursor:not-allowed}
+.demo-note{font-size:10px;color:#9298a2;text-align:center;line-height:1.5;margin:9px 4px 0}
+.bottom{display:none}
+.footer{text-align:center;color:#9298a2;font-size:11px;padding:24px 10px}
+.modal-bg{display:none;position:fixed;inset:0;background:#15182199;z-index:30;align-items:center;justify-content:center;padding:18px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:13px;width:min(390px,100%);padding:22px}
+.modal h2{margin:0 0 8px;font-size:20px}.modal p{color:#7c838e;font-size:12px;line-height:1.5}
+.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;margin:7px 0}
+.close{float:right;border:0;background:none;font-size:22px;color:#777}
+@media(max-width:780px){
+ .top-inner{padding:10px 12px;gap:8px}.brand{font-size:17px}.top-actions{gap:5px}.icon-btn{padding:8px}.balance{font-size:11px;padding:8px}.auth-btn{padding:9px;font-size:11px}
+ .page{display:block;margin:12px auto;padding:0 10px}.banner{padding:16px}.banner h1{font-size:19px}.banner-tag{font-size:10px}
+ .slip{position:static;margin-top:14px}.odds{grid-template-columns:repeat(3,minmax(48px,58px))}
+ .bottom{display:flex;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:9;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+ .bottom button{border:0;background:none;color:#7a818d;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+ .bottom b{font-size:17px;font-weight:400}.bottom .current{color:var(--red)}
+}
+@media(max-width:390px){.balance{display:none}.icon-btn:nth-child(2){display:none}.nav button{padding:12px 12px;font-size:12px}.odds{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="top-inner">
+  <div class="brand"><div class="brand-mark">A</div><div>Apex<span>Stake</span></div></div>
+  <div class="top-actions">
+   <button class="icon-btn" aria-label="Theme">◐</button>
+   <button class="icon-btn" aria-label="Search" onclick="document.getElementById('searchBox').focus()">⌕</button>
+   <button class="icon-btn" onclick="showModal('My Bets','Your demo bet history will appear here.')">MY BETS</button>
+   <div class="balance">GH₵ 0.00</div>
+   <button class="account-btn" aria-label="Account" onclick="showModal('Your account','Sign in or create a demo account to continue.')">♙</button>
+   <button class="auth-btn login" onclick="showModal('Login','Demo account access is not connected yet.')">Login</button>
+   <button class="auth-btn register" onclick="showModal('Create account','Registration is a visual demo and does not create a real-money betting account.')">Join</button>
+  </div>
+ </div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" onclick="setNav(this)">Home</button><button onclick="setNav(this)">Live</button><button onclick="setNav(this)">Sports</button><button onclick="setNav(this)">Scores</button><button onclick="setNav(this)">Games</button><button onclick="setNav(this)">Virtual</button>
+ </nav>
+</header>
+
+<main class="page">
+ <section>
+  <div class="banner">
+   <div><h1>Welcome to ApexStake</h1><p>Follow the action. Explore the odds. Enjoy the game.</p></div>
+   <div class="banner-tag">SPORTS DEMO</div>
+  </div>
+  <div class="notice">Demo environment — sample fixtures and odds only. No deposits, withdrawals or real-money bets are processed.</div>
+  <div class="section-head"><h2>⚽ Featured matches</h2><a href="#" onclick="return false">View all</a></div>
+  <div class="filters">
+   <button class="filter active" onclick="filterMatches('All',this)">All</button>
+   <button class="filter" onclick="filterMatches('Football',this)">Football</button>
+   <button class="filter" onclick="filterMatches('Basketball',this)">Basketball</button>
+   <button class="filter" onclick="filterMatches('Live',this)">Live now</button>
+  </div>
+  <input id="searchBox" class="stake" style="margin-bottom:10px" placeholder="Search teams or leagues..." oninput="searchMatches(this.value)">
+  <div id="matches">
+   <article class="match" data-sport="Football" data-live="true">
+    <div class="match-top"><span class="league">🏆 Premier League · Sample fixture</span><span class="live">● LIVE</span></div>
+    <div class="match-body"><div class="teams"><div class="team"><span class="crest">MC</span>Manchester City</div><div class="team"><span class="crest">AR</span>Arsenal</div><div class="match-time">In-play sample · 62′</div></div><div class="odds"><button class="odd" onclick="pick(this,'Manchester City vs Arsenal','1','2.10')"><small>1</small><b>2.10</b></button><button class="odd" onclick="pick(this,'Manchester City vs Arsenal','X','3.25')"><small>X</small><b>3.25</b></button><button class="odd" onclick="pick(this,'Manchester City vs Arsenal','2','3.40')"><small>2</small><b>3.40</b></button></div></div>
+   </article>
+   <article class="match" data-sport="Football" data-live="false">
+    <div class="match-top"><span class="league">🏆 La Liga · Sample fixture</span><span>Tomorrow · 20:00</span></div>
+    <div class="match-body"><div class="teams"><div class="team"><span class="crest">RM</span>Real Madrid</div><div class="team"><span class="crest">FC</span>Barcelona</div><div class="match-time">Match winner</div></div><div class="odds"><button class="odd" onclick="pick(this,'Real Madrid vs Barcelona','1','2.35')"><small>1</small><b>2.35</b></button><button class="odd" onclick="pick(this,'Real Madrid vs Barcelona','X','3.50')"><small>X</small><b>3.50</b></button><button class="odd" onclick="pick(this,'Real Madrid vs Barcelona','2','2.85')"><small>2</small><b>2.85</b></button></div></div>
+   </article>
+   <article class="match" data-sport="Football" data-live="false">
+    <div class="match-top"><span class="league">🏆 UEFA Champions League · Sample fixture</span><span>Tomorrow · 21:00</span></div>
+    <div class="match-body"><div class="teams"><div class="team"><span class="crest">BY</span>Bayern Munich</div><div class="team"><span class="crest">PS</span>Paris Saint-Germain</div><div class="match-time">Match winner</div></div><div class="odds"><button class="odd" onclick="pick(this,'Bayern Munich vs PSG','1','1.95')"><small>1</small><b>1.95</b></button><button class="odd" onclick="pick(this,'Bayern Munich vs PSG','X','3.60')"><small>X</small><b>3.60</b></button><button class="odd" onclick="pick(this,'Bayern Munich vs PSG','2','3.75')"><small>2</small><b>3.75</b></button></div></div>
+   </article>
+   <article class="match" data-sport="Basketball" data-live="false">
+    <div class="match-top"><span class="league">🏀 Basketball · Sample fixture</span><span>Friday · 02:30</span></div>
+    <div class="match-body"><div class="teams"><div class="team"><span class="crest">LA</span>Los Angeles Lakers</div><div class="team"><span class="crest">GS</span>Golden State Warriors</div><div class="match-time">Match winner</div></div><div class="odds"><button class="odd" onclick="pick(this,'Lakers vs Warriors','1','1.80')"><small>1</small><b>1.80</b></button><button class="odd" onclick="pick(this,'Lakers vs Warriors','2','2.00')"><small>2</small><b>2.00</b></button></div></div>
+   </article>
+  </div>
+  <div class="footer">ApexStake · Independent sports demo · Sample data only</div>
+ </section>
+
+ <aside class="slip">
+  <div class="slip-head"><span>Bet Slip</span><span class="slip-count" id="count">0</span></div>
+  <div id="slipItems"><div class="slip-empty"><strong>Your bet slip is empty</strong>Select an odd to add a sample selection.</div></div>
+  <div class="slip-controls">
+   <label for="stake">Demo stake (GH₵)</label><input id="stake" class="stake" type="number" min="0" step="1" placeholder="Enter demo stake" oninput="updateSlip()">
+   <div class="summary"><span>Total odds</span><strong id="totalOdds">—</strong></div>
+   <div class="summary"><span>Potential demo return</span><strong class="payout" id="payout">GH₵ 0.00</strong></div>
+   <button class="place" id="placeBtn" disabled onclick="demoBet()">Place demo bet</button>
+   <p class="demo-note">For interface testing only. This button does not place a real wager or transfer money.</p>
+  </div>
+ </aside>
+</main>
+<nav class="bottom">
+ <button class="current"><b>⌂</b>Home</button><button onclick="showModal('My Matches','Your saved demo matches will appear here.')"><b>🏆</b>Matches</button><button onclick="showModal('My Bets','Your demo bet history will appear here.')"><b>▤</b>My Bets</button><button onclick="showModal('Account','Demo account panel.')"><b>♙</b>Account</button>
+</nav>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle">ApexStake</h2><p id="modalText"></p><button class="place" onclick="closeModal()">Close</button></div></div>
+<script>
+let picks=[];
+function setNav(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function filterMatches(type,btn){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.match').forEach(m=>{let show=type==='All'||m.dataset.sport===type||(type==='Live'&&m.dataset.live==='true');m.style.display=show?'':'none';});
+}
+function searchMatches(q){q=q.toLowerCase();document.querySelectorAll('.match').forEach(m=>m.style.display=m.innerText.toLowerCase().includes(q)?'':'none');}
+function pick(btn,event,market,odd){
+ let key=event+'|'+market,found=picks.findIndex(p=>p.key===key);
+ if(found>=0){picks.splice(found,1);btn.classList.remove('selected');}
+ else{picks.push({key,event,market,odd:Number(odd)});btn.classList.add('selected');}
+ renderSlip();
+}
+function renderSlip(){
+ document.getElementById('count').textContent=picks.length;
+ let box=document.getElementById('slipItems');
+ if(!picks.length){box.innerHTML='<div class="slip-empty"><strong>Your bet slip is empty</strong>Select an odd to add a sample selection.</div>';}
+ else{box.innerHTML='<div class="selections">'+picks.map((p,i)=>`<div class="selection"><div class="selection-top"><span>${p.event}</span><button class="remove" onclick="removePick(${i})">×</button></div><small>${p.market} · Sample odds ${p.odd.toFixed(2)}</small></div>`).join('')+'</div>';}
+ updateSlip();
+}
+function removePick(i){picks.splice(i,1);document.querySelectorAll('.odd').forEach(b=>b.classList.remove('selected'));renderSlip();}
+function updateSlip(){
+ let odds=picks.reduce((a,p)=>a*p.odd,1),stake=Number(document.getElementById('stake').value)||0;
+ document.getElementById('totalOdds').textContent=picks.length?odds.toFixed(2):'—';
+ document.getElementById('payout').textContent='GH₵ '+(stake*odds).toFixed(2);
+ document.getElementById('placeBtn').disabled=!(picks.length&&stake>0);
+}
+function demoBet(){showModal('Demo bet preview','Your sample selection has been prepared for interface testing. No wager has been submitted and no money has been taken.');}
+function showModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=body;document.getElementById('modalBg').classList.add('show');}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');}
+</script>
+</body>
+</html>
